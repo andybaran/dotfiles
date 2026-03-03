@@ -41,17 +41,17 @@ export function RidingStyleStep({ data, onNext }: StepProps) {
   return (
     <div className="space-y-10 animate-slide-up">
       <div>
-        <h1 className="text-3xl font-bold text-stone-900 mb-3">
+        <h1 className="text-3xl font-bold text-black mb-3">
           How do you ride?
         </h1>
-        <p className="text-lg text-stone-500">
+        <p className="text-lg text-ink-500">
           Your riding style drives everything — frame geometry, components, tire clearance.
         </p>
       </div>
 
       {/* Primary style */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-4">
+        <label className="block text-lg font-semibold text-black mb-4">
           What best describes your riding?
         </label>
         <div className="grid grid-cols-1 gap-3">
@@ -64,8 +64,8 @@ export function RidingStyleStep({ data, onNext }: StepProps) {
               <div className="flex items-center gap-4">
                 <span className="text-3xl">{style.icon}</span>
                 <div className="text-left">
-                  <div className="font-semibold text-stone-800">{style.label}</div>
-                  <div className="text-sm text-stone-500">{style.desc}</div>
+                  <div className="font-semibold text-black">{style.label}</div>
+                  <div className="text-sm text-ink-500">{style.desc}</div>
                 </div>
               </div>
             </button>
@@ -75,7 +75,7 @@ export function RidingStyleStep({ data, onNext }: StepProps) {
 
       {/* Terrain */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-4">
+        <label className="block text-lg font-semibold text-black mb-4">
           What's your typical terrain?
         </label>
         <div className="grid grid-cols-1 gap-3">
@@ -88,8 +88,8 @@ export function RidingStyleStep({ data, onNext }: StepProps) {
               <div className="flex items-center gap-4">
                 <span className="text-2xl">{opt.icon}</span>
                 <div className="text-left">
-                  <div className="font-semibold text-stone-800">{opt.label}</div>
-                  <div className="text-sm text-stone-500">{opt.desc}</div>
+                  <div className="font-semibold text-black">{opt.label}</div>
+                  <div className="text-sm text-ink-500">{opt.desc}</div>
                 </div>
               </div>
             </button>
@@ -99,7 +99,7 @@ export function RidingStyleStep({ data, onNext }: StepProps) {
 
       {/* Group vs solo */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-4">
+        <label className="block text-lg font-semibold text-black mb-4">
           Solo or group riding?
         </label>
         <div className="grid grid-cols-3 gap-3">
@@ -110,8 +110,8 @@ export function RidingStyleStep({ data, onNext }: StepProps) {
               className={cn('selection-card text-center', groupVsSolo === opt.value && 'selected')}
             >
               <div className="text-2xl mb-2">{opt.icon}</div>
-              <div className="font-semibold text-stone-800 text-sm">{opt.label}</div>
-              <div className="text-xs text-stone-500 mt-1">{opt.desc}</div>
+              <div className="font-semibold text-black text-sm">{opt.label}</div>
+              <div className="text-xs text-ink-500 mt-1">{opt.desc}</div>
             </button>
           ))}
         </div>

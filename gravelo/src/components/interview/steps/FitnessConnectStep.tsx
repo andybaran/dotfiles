@@ -104,17 +104,17 @@ export function FitnessConnectStep({ data, interviewId, onNext }: StepProps) {
   return (
     <div className="space-y-8 animate-slide-up">
       <div>
-        <h1 className="text-3xl font-bold text-stone-900 mb-3">
+        <h1 className="text-3xl font-bold text-black mb-3">
           Connect your ride data
         </h1>
-        <p className="text-lg text-stone-500">
+        <p className="text-lg text-ink-500">
           Linking your fitness platforms lets us analyze your real ride data for much more accurate recommendations.
-          <strong className="text-stone-700"> This is optional</strong> — you can skip if you prefer.
+          <strong className="text-ink-700"> This is optional</strong> — you can skip if you prefer.
         </p>
       </div>
 
-      <div className="bg-brand-50 border border-brand-200 rounded-2xl p-4">
-        <p className="text-brand-800 text-sm font-medium">
+      <div className="bg-gold-50 border border-gold-200 rounded-2xl p-4">
+        <p className="text-gold-800 text-sm font-medium">
           🔒 Your data is private and only used to improve your recommendations. We never share it.
         </p>
       </div>
@@ -125,19 +125,19 @@ export function FitnessConnectStep({ data, interviewId, onNext }: StepProps) {
             key={platform.id}
             className={cn(
               'card flex items-center justify-between gap-4 transition-all cursor-default',
-              connected[platform.id] ? 'border-brand-300 bg-brand-50' : platform.color,
+              connected[platform.id] ? 'border-gold-300 bg-gold-50' : platform.color,
             )}
           >
             <div className="flex items-center gap-4">
               <span className="text-3xl">{platform.icon}</span>
               <div>
-                <div className="font-semibold text-stone-800">{platform.name}</div>
-                <div className="text-sm text-stone-500">{platform.description}</div>
+                <div className="font-semibold text-black">{platform.name}</div>
+                <div className="text-sm text-ink-500">{platform.description}</div>
               </div>
             </div>
 
             {connected[platform.id] ? (
-              <div className="flex items-center gap-2 text-brand-600 font-medium text-sm shrink-0">
+              <div className="flex items-center gap-2 text-gold-600 font-medium text-sm shrink-0">
                 <CheckCircle2 className="w-5 h-5" />
                 Connected
               </div>
@@ -147,7 +147,7 @@ export function FitnessConnectStep({ data, interviewId, onNext }: StepProps) {
                 disabled={loading === platform.id}
                 className={cn(
                   'shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition-all',
-                  'border-stone-200 hover:border-stone-300 bg-white hover:bg-stone-50 text-stone-700',
+                  'border-ink-200 hover:border-ink-300 bg-white hover:bg-white text-ink-700',
                   'disabled:opacity-50 disabled:cursor-not-allowed',
                 )}
               >
@@ -173,7 +173,7 @@ export function FitnessConnectStep({ data, interviewId, onNext }: StepProps) {
         {!anyConnected && (
           <button
             onClick={() => onNext({ fitnessConnections: {} })}
-            className="btn-ghost w-full flex items-center justify-center gap-2 text-stone-500"
+            className="btn-ghost w-full flex items-center justify-center gap-2 text-ink-500"
           >
             <SkipForward className="w-4 h-4" />
             Skip — I don't use these platforms

@@ -4,8 +4,8 @@
   "description": "High-end bicycle shop customer interview and recommendation system",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1c1917",
-  "theme_color": "#267a4e",
+  "background_color": "#000000",
+  "theme_color": "#d4a017",
   "orientation": "portrait-primary",
   "icons": [
     {

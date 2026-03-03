@@ -50,17 +50,17 @@ export function RidingExperienceStep({ data, onNext }: StepProps) {
   return (
     <div className="space-y-8 animate-slide-up">
       <div>
-        <h1 className="text-3xl font-bold text-stone-900 mb-3">
+        <h1 className="text-3xl font-bold text-black mb-3">
           Tell us about your riding
         </h1>
-        <p className="text-lg text-stone-500">
+        <p className="text-lg text-ink-500">
           This helps us understand your experience and what you need from a bike.
         </p>
       </div>
 
       {/* Years riding */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-4">
+        <label className="block text-lg font-semibold text-black mb-4">
           How long have you been cycling?
         </label>
         <div className="grid grid-cols-1 gap-3">
@@ -70,7 +70,7 @@ export function RidingExperienceStep({ data, onNext }: StepProps) {
               onClick={() => setForm(f => ({ ...f, yearsRiding: opt.value }))}
               className={cn('selection-card text-left', form.yearsRiding === opt.value && 'selected')}
             >
-              <span className="font-medium text-stone-800">{opt.label}</span>
+              <span className="font-medium text-black">{opt.label}</span>
             </button>
           ))}
         </div>
@@ -78,10 +78,10 @@ export function RidingExperienceStep({ data, onNext }: StepProps) {
 
       {/* Current bikes */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-2">
+        <label className="block text-lg font-semibold text-black mb-2">
           What bikes do you currently ride?
         </label>
-        <p className="text-sm text-stone-500 mb-3">Brand, model, year — whatever you know</p>
+        <p className="text-sm text-ink-500 mb-3">Brand, model, year — whatever you know</p>
         <textarea
           value={form.currentBikes}
           onChange={e => setForm(f => ({ ...f, currentBikes: e.target.value }))}
@@ -93,7 +93,7 @@ export function RidingExperienceStep({ data, onNext }: StepProps) {
 
       {/* Average ride distance */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-4">
+        <label className="block text-lg font-semibold text-black mb-4">
           How far is a typical ride for you?
         </label>
         <div className="grid grid-cols-1 gap-3">
@@ -103,7 +103,7 @@ export function RidingExperienceStep({ data, onNext }: StepProps) {
               onClick={() => setForm(f => ({ ...f, avgRideDistanceKm: opt.value }))}
               className={cn('selection-card text-left', form.avgRideDistanceKm === opt.value && 'selected')}
             >
-              <span className="font-medium text-stone-800">{opt.label}</span>
+              <span className="font-medium text-black">{opt.label}</span>
             </button>
           ))}
         </div>
@@ -111,7 +111,7 @@ export function RidingExperienceStep({ data, onNext }: StepProps) {
 
       {/* Weekly rides */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-4">
+        <label className="block text-lg font-semibold text-black mb-4">
           How often do you ride per week?
         </label>
         <div className="grid grid-cols-2 gap-3">
@@ -121,7 +121,7 @@ export function RidingExperienceStep({ data, onNext }: StepProps) {
               onClick={() => setForm(f => ({ ...f, weeksPerYear: opt.value }))}
               className={cn('selection-card text-center', form.weeksPerYear === opt.value && 'selected')}
             >
-              <span className="font-medium text-stone-800">{opt.label}</span>
+              <span className="font-medium text-black">{opt.label}</span>
             </button>
           ))}
         </div>
@@ -129,7 +129,7 @@ export function RidingExperienceStep({ data, onNext }: StepProps) {
 
       {/* Racing */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-4">
+        <label className="block text-lg font-semibold text-black mb-4">
           Have you ever raced or competed?
         </label>
         <div className="grid grid-cols-2 gap-3">
@@ -143,8 +143,8 @@ export function RidingExperienceStep({ data, onNext }: StepProps) {
               className={cn('selection-card text-center', form.hasRacedBefore === opt.value && 'selected')}
             >
               <div className="text-xl mb-1">{opt.value ? '🏆' : '🚴'}</div>
-              <div className="font-semibold text-stone-800">{opt.label}</div>
-              <div className="text-sm text-stone-500">{opt.desc}</div>
+              <div className="font-semibold text-black">{opt.label}</div>
+              <div className="text-sm text-ink-500">{opt.desc}</div>
             </button>
           ))}
         </div>
@@ -152,8 +152,8 @@ export function RidingExperienceStep({ data, onNext }: StepProps) {
 
       {/* Fitness goal */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-2">
-          What's your primary cycling goal? <span className="text-stone-400 font-normal text-base">(optional)</span>
+        <label className="block text-lg font-semibold text-black mb-2">
+          What's your primary cycling goal? <span className="text-ink-400 font-normal text-base">(optional)</span>
         </label>
         <input
           type="text"

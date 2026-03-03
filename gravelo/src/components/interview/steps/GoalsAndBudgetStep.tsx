@@ -55,17 +55,17 @@ export function GoalsAndBudgetStep({ data, onNext }: StepProps) {
   return (
     <div className="space-y-10 animate-slide-up">
       <div>
-        <h1 className="text-3xl font-bold text-stone-900 mb-3">
+        <h1 className="text-3xl font-bold text-black mb-3">
           Goals &amp; budget
         </h1>
-        <p className="text-lg text-stone-500">
+        <p className="text-lg text-ink-500">
           Let's understand what you're shopping for and what matters most.
         </p>
       </div>
 
       {/* What are you looking for */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-4">
+        <label className="block text-lg font-semibold text-black mb-4">
           What are you shopping for?
         </label>
         <div className="grid grid-cols-1 gap-3">
@@ -78,8 +78,8 @@ export function GoalsAndBudgetStep({ data, onNext }: StepProps) {
               <div className="flex items-center gap-4">
                 <span className="text-2xl">{opt.icon}</span>
                 <div className="text-left">
-                  <div className="font-semibold text-stone-800">{opt.label}</div>
-                  <div className="text-sm text-stone-500">{opt.desc}</div>
+                  <div className="font-semibold text-black">{opt.label}</div>
+                  <div className="text-sm text-ink-500">{opt.desc}</div>
                 </div>
               </div>
             </button>
@@ -89,8 +89,8 @@ export function GoalsAndBudgetStep({ data, onNext }: StepProps) {
 
       {/* Primary goals */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-2">
-          What matters most to you? <span className="text-stone-400 font-normal text-base">Select all that apply</span>
+        <label className="block text-lg font-semibold text-black mb-2">
+          What matters most to you? <span className="text-ink-400 font-normal text-base">Select all that apply</span>
         </label>
         <div className="grid grid-cols-2 gap-3">
           {PRIMARY_GOALS.map(goal => (
@@ -99,7 +99,7 @@ export function GoalsAndBudgetStep({ data, onNext }: StepProps) {
               onClick={() => toggleGoal(goal.value)}
               className={cn('selection-card text-center py-4', primaryGoals.includes(goal.value) && 'selected')}
             >
-              <span className="font-medium text-stone-800">{goal.label}</span>
+              <span className="font-medium text-black">{goal.label}</span>
             </button>
           ))}
         </div>
@@ -107,7 +107,7 @@ export function GoalsAndBudgetStep({ data, onNext }: StepProps) {
 
       {/* Budget */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-4">
+        <label className="block text-lg font-semibold text-black mb-4">
           What's your budget?
         </label>
         <div className="grid grid-cols-1 gap-3">
@@ -118,8 +118,8 @@ export function GoalsAndBudgetStep({ data, onNext }: StepProps) {
               className={cn('selection-card', budget === range.value && 'selected')}
             >
               <div className="flex justify-between items-center">
-                <span className="font-semibold text-stone-800">{range.label}</span>
-                <span className="text-sm text-stone-500">{range.desc}</span>
+                <span className="font-semibold text-black">{range.label}</span>
+                <span className="text-sm text-ink-500">{range.desc}</span>
               </div>
             </button>
           ))}
@@ -128,7 +128,7 @@ export function GoalsAndBudgetStep({ data, onNext }: StepProps) {
 
       {/* Timeline */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-4">
+        <label className="block text-lg font-semibold text-black mb-4">
           When are you looking to buy?
         </label>
         <div className="grid grid-cols-1 gap-3">
@@ -138,8 +138,8 @@ export function GoalsAndBudgetStep({ data, onNext }: StepProps) {
               onClick={() => setPurchaseIntent(opt.value)}
               className={cn('selection-card', purchaseIntent === opt.value && 'selected')}
             >
-              <div className="font-semibold text-stone-800">{opt.label}</div>
-              <div className="text-sm text-stone-500">{opt.desc}</div>
+              <div className="font-semibold text-black">{opt.label}</div>
+              <div className="text-sm text-ink-500">{opt.desc}</div>
             </button>
           ))}
         </div>
@@ -147,8 +147,8 @@ export function GoalsAndBudgetStep({ data, onNext }: StepProps) {
 
       {/* Known wants */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-2">
-          Anything specific you know you want? <span className="text-stone-400 font-normal text-base">(optional)</span>
+        <label className="block text-lg font-semibold text-black mb-2">
+          Anything specific you know you want? <span className="text-ink-400 font-normal text-base">(optional)</span>
         </label>
         <textarea
           value={knownWants}
@@ -161,8 +161,8 @@ export function GoalsAndBudgetStep({ data, onNext }: StepProps) {
 
       {/* Pain points */}
       <div>
-        <label className="block text-lg font-semibold text-stone-800 mb-2">
-          What do you dislike about your current setup? <span className="text-stone-400 font-normal text-base">(optional)</span>
+        <label className="block text-lg font-semibold text-black mb-2">
+          What do you dislike about your current setup? <span className="text-ink-400 font-normal text-base">(optional)</span>
         </label>
         <textarea
           value={currentPainPoints}

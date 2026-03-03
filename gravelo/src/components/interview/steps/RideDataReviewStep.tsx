@@ -20,13 +20,13 @@ interface StatCardProps {
 
 function StatCard({ icon, label, value, sub }: StatCardProps) {
   return (
-    <div className="bg-white rounded-2xl border border-stone-100 p-5">
-      <div className="flex items-center gap-2 text-stone-500 mb-2">
+    <div className="bg-white rounded-2xl border border-ink-100 p-5">
+      <div className="flex items-center gap-2 text-ink-500 mb-2">
         {icon}
         <span className="text-sm font-medium">{label}</span>
       </div>
-      <div className="text-2xl font-bold text-stone-900">{value}</div>
-      {sub && <div className="text-sm text-stone-400 mt-0.5">{sub}</div>}
+      <div className="text-2xl font-bold text-black">{value}</div>
+      {sub && <div className="text-sm text-ink-400 mt-0.5">{sub}</div>}
     </div>
   )
 }
@@ -72,8 +72,8 @@ export function RideDataReviewStep({ data, interviewId, onNext }: StepProps) {
     return (
       <div className="space-y-8 animate-slide-up">
         <div>
-          <h1 className="text-3xl font-bold text-stone-900 mb-3">No platforms connected</h1>
-          <p className="text-lg text-stone-500">
+          <h1 className="text-3xl font-bold text-black mb-3">No platforms connected</h1>
+          <p className="text-lg text-ink-500">
             That's totally fine! We'll base recommendations on your answers.
             You can always connect platforms later to refine our suggestions.
           </p>
@@ -88,10 +88,10 @@ export function RideDataReviewStep({ data, interviewId, onNext }: StepProps) {
   if (loading) {
     return (
       <div className="space-y-8 animate-fade-in text-center py-16">
-        <div className="w-16 h-16 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin mx-auto" />
+        <div className="w-16 h-16 border-4 border-gold-200 border-t-gold-600 rounded-full animate-spin mx-auto" />
         <div>
-          <h2 className="text-xl font-semibold text-stone-800 mb-2">Analyzing your ride data</h2>
-          <p className="text-stone-500">This takes just a moment...</p>
+          <h2 className="text-xl font-semibold text-black mb-2">Analyzing your ride data</h2>
+          <p className="text-ink-500">This takes just a moment...</p>
         </div>
       </div>
     )
@@ -119,10 +119,10 @@ export function RideDataReviewStep({ data, interviewId, onNext }: StepProps) {
   return (
     <div className="space-y-8 animate-slide-up">
       <div>
-        <h1 className="text-3xl font-bold text-stone-900 mb-3">
+        <h1 className="text-3xl font-bold text-black mb-3">
           Your ride data — last 12 months
         </h1>
-        <p className="text-lg text-stone-500">
+        <p className="text-lg text-ink-500">
           Here's what we found. This data significantly improves our recommendations.
         </p>
       </div>
@@ -179,17 +179,17 @@ export function RideDataReviewStep({ data, interviewId, onNext }: StepProps) {
 
       {summary.recentActivities.length > 0 && (
         <div>
-          <h3 className="font-semibold text-stone-800 mb-3">Recent activities</h3>
+          <h3 className="font-semibold text-black mb-3">Recent activities</h3>
           <div className="space-y-2">
             {summary.recentActivities.slice(0, 5).map(activity => (
-              <div key={activity.id} className="bg-white rounded-xl border border-stone-100 px-4 py-3 flex justify-between items-center">
+              <div key={activity.id} className="bg-white rounded-xl border border-ink-100 px-4 py-3 flex justify-between items-center">
                 <div>
-                  <div className="font-medium text-stone-800 text-sm">{activity.name}</div>
-                  <div className="text-xs text-stone-400">{new Date(activity.date).toLocaleDateString()}</div>
+                  <div className="font-medium text-black text-sm">{activity.name}</div>
+                  <div className="text-xs text-ink-400">{new Date(activity.date).toLocaleDateString()}</div>
                 </div>
                 <div className="text-right">
-                  <div className="text-sm font-semibold text-stone-700">{formatDistance(activity.distanceKm)}</div>
-                  <div className="text-xs text-stone-400">{Math.round(activity.elevationGainM)}m ↑</div>
+                  <div className="text-sm font-semibold text-ink-700">{formatDistance(activity.distanceKm)}</div>
+                  <div className="text-xs text-ink-400">{Math.round(activity.elevationGainM)}m ↑</div>
                 </div>
               </div>
             ))}

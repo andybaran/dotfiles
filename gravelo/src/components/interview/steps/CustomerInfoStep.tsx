@@ -26,10 +26,10 @@ export function CustomerInfoStep({ data, onNext }: StepProps) {
   return (
     <div className="space-y-8 animate-slide-up">
       <div>
-        <h1 className="text-3xl font-bold text-stone-900 mb-3">
+        <h1 className="text-3xl font-bold text-black mb-3">
           Welcome! Let's get started.
         </h1>
-        <p className="text-lg text-stone-500">
+        <p className="text-lg text-ink-500">
           Tell us a bit about yourself so we can tailor this experience.
         </p>
       </div>
@@ -37,11 +37,11 @@ export function CustomerInfoStep({ data, onNext }: StepProps) {
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-stone-700 mb-2">
-              First Name <span className="text-brand-500">*</span>
+            <label className="block text-sm font-medium text-ink-700 mb-2">
+              First Name <span className="text-gold-500">*</span>
             </label>
             <div className="relative">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" />
+              <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-400" />
               <input
                 type="text"
                 value={form.firstName}
@@ -53,8 +53,8 @@ export function CustomerInfoStep({ data, onNext }: StepProps) {
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium text-stone-700 mb-2">
-              Last Name <span className="text-brand-500">*</span>
+            <label className="block text-sm font-medium text-ink-700 mb-2">
+              Last Name <span className="text-gold-500">*</span>
             </label>
             <input
               type="text"
@@ -68,11 +68,11 @@ export function CustomerInfoStep({ data, onNext }: StepProps) {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-2">
+          <label className="block text-sm font-medium text-ink-700 mb-2">
             Email
           </label>
           <div className="relative">
-            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" />
+            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-400" />
             <input
               type="email"
               value={form.email}
@@ -82,15 +82,15 @@ export function CustomerInfoStep({ data, onNext }: StepProps) {
               autoComplete="email"
             />
           </div>
-          <p className="text-xs text-stone-400 mt-1">Used to send your personalized recommendations</p>
+          <p className="text-xs text-ink-400 mt-1">Used to send your personalized recommendations</p>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-2">
+          <label className="block text-sm font-medium text-ink-700 mb-2">
             Phone
           </label>
           <div className="relative">
-            <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" />
+            <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-400" />
             <input
               type="tel"
               value={form.phone}

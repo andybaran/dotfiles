@@ -14,14 +14,14 @@ export function ProgressBar({ current, total, className }: ProgressBarProps) {
   return (
     <div className={cn('w-full', className)}>
       <div className="flex justify-between items-center mb-2">
-        <span className="text-sm font-medium text-stone-500">
+        <span className="text-sm font-medium text-ink-500">
           Step {current} of {total}
         </span>
-        <span className="text-sm font-medium text-stone-500">{percent}%</span>
+        <span className="text-sm font-medium text-ink-500">{percent}%</span>
       </div>
-      <div className="h-2 bg-stone-200 rounded-full overflow-hidden">
+      <div className="h-2 bg-ink-200 rounded-full overflow-hidden">
         <div
-          className="h-full bg-brand-500 rounded-full transition-all duration-500 ease-out"
+          className="h-full bg-gold-500 rounded-full transition-all duration-500 ease-out"
           style={{ width: `${percent}%` }}
         />
       </div>

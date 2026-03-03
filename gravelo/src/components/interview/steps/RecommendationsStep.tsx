@@ -33,10 +33,10 @@ function RecommendationCard({ rec, rank }: { rec: ProductRecommendation; rank: n
   return (
     <div className={cn(
       'bg-white rounded-2xl border-2 overflow-hidden transition-all',
-      rank === 1 ? 'border-brand-400 shadow-md' : 'border-stone-100',
+      rank === 1 ? 'border-gold-400 shadow-md' : 'border-ink-100',
     )}>
       {rank === 1 && (
-        <div className="bg-brand-500 text-white text-sm font-semibold px-4 py-2 flex items-center gap-2">
+        <div className="bg-gold-500 text-black text-sm font-semibold px-4 py-2 flex items-center gap-2">
           <Star className="w-4 h-4 fill-white" />
           Top Recommendation
         </div>
@@ -44,35 +44,35 @@ function RecommendationCard({ rec, rank }: { rec: ProductRecommendation; rank: n
       <div className="p-5">
         <div className="flex justify-between items-start gap-3">
           <div className="flex-1">
-            <div className="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1">
+            <div className="text-xs font-semibold uppercase tracking-wider text-ink-400 mb-1">
               {CATEGORY_LABELS[rec.type] ?? rec.type}
             </div>
-            <div className="font-bold text-stone-500 text-sm">{rec.brand}</div>
-            <div className="font-bold text-stone-900 text-lg leading-tight">{rec.product}</div>
+            <div className="font-bold text-ink-500 text-sm">{rec.brand}</div>
+            <div className="font-bold text-black text-lg leading-tight">{rec.product}</div>
           </div>
           {(rec.priceMin || rec.priceMax) && (
             <div className="text-right shrink-0">
-              <div className="font-bold text-stone-900">
+              <div className="font-bold text-black">
                 {rec.priceMin && rec.priceMax
                   ? `${formatCurrency(rec.priceMin)} – ${formatCurrency(rec.priceMax)}`
                   : rec.priceMin
                   ? `From ${formatCurrency(rec.priceMin)}`
                   : `Up to ${formatCurrency(rec.priceMax!)}`}
               </div>
-              <div className="text-xs text-stone-400">suggested retail</div>
+              <div className="text-xs text-ink-400">suggested retail</div>
             </div>
           )}
         </div>
 
         {rec.description && (
-          <p className="text-stone-600 text-sm mt-3">{rec.description}</p>
+          <p className="text-ink-600 text-sm mt-3">{rec.description}</p>
         )}
 
         {rec.reasons.length > 0 && (
           <div className="mt-4">
             <button
               onClick={() => setExpanded(e => !e)}
-              className="flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700"
+              className="flex items-center gap-1 text-sm font-medium text-gold-600 hover:text-gold-700"
             >
               Why we recommend this
               {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -80,8 +80,8 @@ function RecommendationCard({ rec, rank }: { rec: ProductRecommendation; rank: n
             {expanded && (
               <ul className="mt-3 space-y-1.5">
                 {rec.reasons.map((reason, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-stone-600">
-                    <span className="text-brand-500 mt-0.5">✓</span>
+                  <li key={i} className="flex items-start gap-2 text-sm text-ink-600">
+                    <span className="text-gold-500 mt-0.5">✓</span>
                     {reason}
                   </li>
                 ))}
@@ -126,10 +126,10 @@ export function RecommendationsStep({ data, interviewId, onComplete, isSubmittin
   if (loading) {
     return (
       <div className="space-y-8 animate-fade-in text-center py-16">
-        <div className="w-16 h-16 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin mx-auto" />
+        <div className="w-16 h-16 border-4 border-gold-200 border-t-gold-600 rounded-full animate-spin mx-auto" />
         <div>
-          <h2 className="text-xl font-semibold text-stone-800 mb-2">Building your recommendations</h2>
-          <p className="text-stone-500">Matching your profile to our inventory...</p>
+          <h2 className="text-xl font-semibold text-black mb-2">Building your recommendations</h2>
+          <p className="text-ink-500">Matching your profile to our inventory...</p>
         </div>
       </div>
     )
@@ -140,8 +140,8 @@ export function RecommendationsStep({ data, interviewId, onComplete, isSubmittin
       <div className="space-y-6 animate-slide-up text-center py-12">
         <div className="text-5xl">🤔</div>
         <div>
-          <h2 className="text-2xl font-bold text-stone-900 mb-2">We're working on your recommendations</h2>
-          <p className="text-stone-500">Our team will review your profile and get back to you shortly with personalized suggestions.</p>
+          <h2 className="text-2xl font-bold text-black mb-2">We're working on your recommendations</h2>
+          <p className="text-ink-500">Our team will review your profile and get back to you shortly with personalized suggestions.</p>
         </div>
         <button onClick={onComplete} disabled={isSubmitting} className="btn-primary px-8 py-4">
           {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : 'Complete Interview'}
@@ -158,17 +158,17 @@ export function RecommendationsStep({ data, interviewId, onComplete, isSubmittin
   return (
     <div className="space-y-8 animate-slide-up">
       <div>
-        <h1 className="text-3xl font-bold text-stone-900 mb-3">
+        <h1 className="text-3xl font-bold text-black mb-3">
           Your personalized picks
         </h1>
-        <p className="text-lg text-stone-500">
+        <p className="text-lg text-ink-500">
           Based on your profile{Object.values(data.fitnessConnections ?? {}).some(Boolean) ? ' and ride data' : ''}, here's what we recommend.
         </p>
       </div>
 
       {frames.length > 0 && (
         <div>
-          <h2 className="text-lg font-bold text-stone-800 mb-4">Frames</h2>
+          <h2 className="text-lg font-bold text-black mb-4">Frames</h2>
           <div className="space-y-4">
             {frames.map((rec, i) => (
               <RecommendationCard key={rec.id} rec={rec} rank={i + 1} />
@@ -179,7 +179,7 @@ export function RecommendationsStep({ data, interviewId, onComplete, isSubmittin
 
       {wheels.length > 0 && (
         <div>
-          <h2 className="text-lg font-bold text-stone-800 mb-4">Wheels</h2>
+          <h2 className="text-lg font-bold text-black mb-4">Wheels</h2>
           <div className="space-y-4">
             {wheels.map((rec, i) => (
               <RecommendationCard key={rec.id} rec={rec} rank={i + 1} />
@@ -190,7 +190,7 @@ export function RecommendationsStep({ data, interviewId, onComplete, isSubmittin
 
       {others.length > 0 && (
         <div>
-          <h2 className="text-lg font-bold text-stone-800 mb-4">Components &amp; Accessories</h2>
+          <h2 className="text-lg font-bold text-black mb-4">Components &amp; Accessories</h2>
           <div className="space-y-4">
             {others.map((rec, i) => (
               <RecommendationCard key={rec.id} rec={rec} rank={i + 1} />
@@ -199,8 +199,8 @@ export function RecommendationsStep({ data, interviewId, onComplete, isSubmittin
         </div>
       )}
 
-      <div className="bg-stone-100 rounded-2xl p-5 text-center">
-        <p className="text-stone-600 text-sm mb-4">
+      <div className="bg-ink-50 rounded-2xl p-5 text-center">
+        <p className="text-ink-600 text-sm mb-4">
           These recommendations are generated based on your answers and ride data. Your shop expert will review and refine them before your follow-up.
         </p>
         <button

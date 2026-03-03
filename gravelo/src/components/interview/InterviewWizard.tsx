@@ -92,9 +92,9 @@ export function InterviewWizard({ interviewId, customerId }: InterviewWizardProp
   }, [interviewId, router])
 
   return (
-    <div className="min-h-screen bg-stone-50 flex flex-col">
+    <div className="min-h-screen bg-white flex flex-col">
       {/* Top bar */}
-      <div className="sticky top-0 z-10 bg-white border-b border-stone-200 px-4 py-4">
+      <div className="sticky top-0 z-10 bg-white border-b border-ink-200 px-4 py-4">
         <div className="max-w-2xl mx-auto">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
@@ -108,13 +108,13 @@ export function InterviewWizard({ interviewId, customerId }: InterviewWizardProp
                 </button>
               )}
               <div>
-                <h2 className="font-semibold text-stone-900">{step.label}</h2>
-                <p className="text-xs text-stone-500">Step {currentStep + 1} of {totalSteps}</p>
+                <h2 className="font-semibold text-black">{step.label}</h2>
+                <p className="text-xs text-ink-500">Step {currentStep + 1} of {totalSteps}</p>
               </div>
             </div>
             <button
               onClick={() => router.push('/dashboard')}
-              className="btn-ghost p-2 rounded-xl text-stone-400 hover:text-stone-600"
+              className="btn-ghost p-2 rounded-xl text-ink-400 hover:text-ink-600"
               aria-label="Exit interview"
             >
               <X className="w-5 h-5" />
