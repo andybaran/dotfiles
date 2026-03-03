@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Employee {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  role         String        @default("staff") // "owner" | "manager" | "staff"
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  interviews   Interview[]
+}
+
+model Customer {
+  id              String          @id @default(cuid())
+  firstName       String
+  lastName        String
+  email           String?         @unique
+  phone           String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  interviews      Interview[]
+  fitnessAccounts FitnessAccount[]
+}
+
+model Interview {
+  id            String              @id @default(cuid())
+  customerId    String
+  employeeId    String?
+  status        String              @default("in_progress") // "in_progress" | "completed" | "archived"
+  currentStep   Int                 @default(0)
+  notes         String?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  completedAt   DateTime?
+
+  customer      Customer            @relation(fields: [customerId], references: [id])
+  employee      Employee?           @relation(fields: [employeeId], references: [id])
+  answers       InterviewAnswer[]
+  recommendations Recommendation[]
+  rideAnalysis  RideAnalysis?
+}
+
+model InterviewAnswer {
+  id          String    @id @default(cuid())
+  interviewId String
+  step        Int
+  questionKey String
+  answer      String    // JSON encoded for complex answers
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  interview   Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+
+  @@unique([interviewId, questionKey])
+}
+
+model FitnessAccount {
+  id            String    @id @default(cuid())
+  customerId    String
+  platform      String    // "strava" | "garmin" | "wahoo" | "trainingpeaks"
+  accessToken   String
+  refreshToken  String?
+  expiresAt     DateTime?
+  platformUserId String?
+  displayName   String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  customer      Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  activities    Activity[]
+
+  @@unique([customerId, platform])
+}
+
+model Activity {
+  id               String         @id @default(cuid())
+  fitnessAccountId String
+  platformId       String         // platform-specific activity ID
+  name             String?
+  type             String?        // "Ride" | "VirtualRide" | "GravelRide" | "MountainBikeRide" etc.
+  date             DateTime
+  distanceMeters   Float?
+  movingTimeSeconds Int?
+  elapsedTimeSeconds Int?
+  elevationGainMeters Float?
+  averageSpeedMps  Float?
+  maxSpeedMps      Float?
+  averageWatts     Float?
+  weightedAvgWatts Float?
+  maxWatts         Float?
+  averageHeartRate Float?
+  maxHeartRate     Float?
+  averageCadence   Float?
+  sufferScore      Int?
+  kudosCount       Int?
+  rawData          String?        // JSON of full activity data
+  createdAt        DateTime       @default(now())
+
+  fitnessAccount   FitnessAccount @relation(fields: [fitnessAccountId], references: [id], onDelete: Cascade)
+
+  @@unique([fitnessAccountId, platformId])
+}
+
+model RideAnalysis {
+  id                  String    @id @default(cuid())
+  interviewId         String    @unique
+  totalActivities     Int       @default(0)
+  totalDistanceKm     Float     @default(0)
+  totalElevationGainM Float     @default(0)
+  avgDistanceKm       Float     @default(0)
+  avgElevationGainM   Float     @default(0)
+  avgSpeedKph         Float     @default(0)
+  avgPowerWatts       Float?
+  estimatedFTP        Float?    // Functional Threshold Power estimate
+  fitnessLevel        String?   // "beginner" | "recreational" | "enthusiast" | "competitive" | "elite"
+  primaryTerrain      String?   // "flat" | "rolling" | "hilly" | "mountainous"
+  rideTypes           String?   // JSON array of ride type percentages
+  weeklyHours         Float?
+  monthlyDistanceKm   Float?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  interview           Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+}
+
+model Recommendation {
+  id            String    @id @default(cuid())
+  interviewId   String
+  type          String    // "frame" | "groupset" | "wheels" | "components" | "complete_build"
+  brand         String
+  product       String
+  description   String?
+  reasoningJson String?   // JSON array of reasons
+  priceMin      Float?
+  priceMax      Float?
+  priority      Int       @default(0) // higher = more important
+  isApproved    Boolean   @default(false) // employee reviews before showing customer
+  employeeNotes String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  interview     Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+}
+
+model Brand {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  category    String    // "frames" | "components" | "accessories" | "wheels"
+  description String?
+  websiteUrl  String?
+  logoUrl     String?
+  products    Product[]
+}
+
+model Product {
+  id          String    @id @default(cuid())
+  brandId     String
+  name        String
+  slug        String
+  category    String    // "frame" | "fork" | "handlebar" | "stem" | "saddle" | "wheels" | "headset" | "bb" | "crankset" | "cassette" | "chain" | "brakes" | "derailleur" | "seatpost" | "pedals"
+  subcategory String?
+  description String?
+  priceMin    Float?
+  priceMax    Float?
+  weightGrams Float?
+  tags        String?   // JSON array: ["road", "gravel", "endurance", "race"]
+  imageUrl    String?
+  inStock     Boolean   @default(true)
+  notes       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  brand       Brand     @relation(fields: [brandId], references: [id])
+}

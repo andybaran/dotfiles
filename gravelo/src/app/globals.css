@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 250 250 249;
+    --foreground: 28 25 23;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-stone-50 text-stone-900 antialiased;
+    touch-action: manipulation;
+  }
+
+  /* Touch-friendly focus styles */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-semibold
+           px-6 py-3 rounded-xl transition-all duration-150 ease-out
+           shadow-sm hover:shadow-md active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  .btn-secondary {
+    @apply bg-white hover:bg-stone-50 active:bg-stone-100 text-stone-700 font-semibold
+           px-6 py-3 rounded-xl border border-stone-200 transition-all duration-150 ease-out
+           shadow-sm hover:shadow-md active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-stone-100 active:bg-stone-200 text-stone-600 font-medium
+           px-4 py-2 rounded-lg transition-all duration-150 ease-out
+           active:scale-[0.98];
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-stone-100 p-6;
+  }
+
+  .input-field {
+    @apply w-full bg-white border border-stone-200 rounded-xl px-4 py-3
+           text-stone-900 placeholder-stone-400
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           transition-all duration-150;
+  }
+
+  /* Touch-optimized selection cards */
+  .selection-card {
+    @apply relative cursor-pointer rounded-2xl border-2 border-stone-200 p-5
+           transition-all duration-150 ease-out hover:border-brand-400 hover:bg-brand-50
+           active:scale-[0.98] select-none;
+  }
+
+  .selection-card.selected {
+    @apply border-brand-500 bg-brand-50 ring-2 ring-brand-200;
+  }
+}
+
+/* Smooth scroll */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Touch scroll optimization */
+.scroll-container {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
